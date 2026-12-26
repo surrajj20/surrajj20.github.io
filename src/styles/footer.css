@@ -1,0 +1,122 @@
+#footer {
+  padding-block: var(--space-8) var(--space-6);
+  overflow: hidden;
+  background: linear-gradient(transparent, var(--color-accent-soft));
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-6) var(--space-8);
+}
+
+.footer-tagline {
+  max-width: 280px;
+  line-height: var(--leading-relaxed);
+  color: var(--color-text-secondary);
+}
+
+.footer-socials {
+  display: flex;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+
+.footer-socials a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 50%;
+  background: var(--color-surface);
+  color: var(--color-accent-ink);
+  transition: transform var(--duration-base) var(--ease-spring),
+    background var(--duration-base) var(--ease-standard);
+}
+
+.footer-socials a:hover {
+  background: var(--color-accent);
+  color: var(--color-accent-contrast);
+  transform: translateY(-5px) rotate(-8deg);
+}
+
+.footer-links {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  gap: var(--space-4) var(--space-7);
+}
+
+.footer-links a {
+  padding-block: 2px;
+  background: linear-gradient(var(--color-accent), var(--color-accent)) no-repeat 0 100% / 0 2px;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  transition: background-size var(--duration-base) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.footer-links a:hover {
+  background-size: 100% 2px;
+  color: var(--color-text);
+}
+
+.footer-coffee {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3) var(--space-5);
+  margin-top: var(--space-7);
+  text-align: center;
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+/* Giant name; the hovered letter and its neighbours lift */
+.footer-wordmark {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--space-7);
+  font-size: clamp(3.5rem, 17vw, 15rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--color-highlight);
+  cursor: default;
+  user-select: none;
+}
+
+[data-theme="dark"] .footer-wordmark {
+  color: #44327a;
+}
+
+.footer-wordmark span {
+  transition: transform 500ms var(--ease-spring), color var(--duration-base) var(--ease-standard);
+}
+
+.footer-wordmark span:hover {
+  color: var(--color-accent-ink);
+  transform: translateY(-9%);
+}
+
+.footer-wordmark span:hover + span,
+.footer-wordmark span:has(+ span:hover) {
+  color: var(--color-accent);
+  transform: translateY(-4%);
+}
+
+.footer-copy {
+  margin-top: var(--space-5);
+  text-align: center;
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+@media (max-width: 480px) {
+  .footer-links {
+    grid-template-columns: repeat(2, auto);
+  }
+}

@@ -1,0 +1,204 @@
+/* Featured projects: tabs, text panels and a 3D fan of browser windows */
+.showcase {
+  position: relative;
+}
+
+.showcase-tabs {
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto var(--space-8);
+  padding: 6px;
+  overflow-x: auto;
+  border: 1px solid var(--feature-border);
+  border-radius: var(--radius-full);
+  background: var(--feature-surface);
+}
+
+.showcase-tab {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 10px 20px;
+  border-radius: var(--radius-full);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--feature-text-soft);
+  transition: background var(--duration-base) var(--ease-standard),
+    color var(--duration-base) var(--ease-standard);
+}
+
+.showcase-tab:hover {
+  color: var(--feature-text);
+}
+
+.showcase-tab:focus-visible {
+  outline-offset: -3px;
+}
+
+.showcase-tab[aria-selected="true"] {
+  background: var(--color-accent);
+  color: var(--color-accent-contrast);
+}
+
+html:not(.js) :is(.showcase-tabs, .showcase-nav, .project-peek) {
+  display: none;
+}
+
+.showcase-stage {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-8);
+  align-items: center;
+}
+
+.showcase-panels {
+  display: grid;
+  gap: var(--space-8);
+}
+
+/* All panels share one grid cell, so the section keeps its height when switching */
+.js .showcase-panel {
+  grid-area: 1 / 1;
+}
+
+.js .showcase-panel[data-active="false"] {
+  visibility: hidden;
+}
+
+.js .showcase-panel[data-active="true"] > * {
+  animation: panel-in 600ms var(--ease-out-expo) backwards;
+}
+
+.showcase-panel > :nth-child(2) {
+  animation-delay: 50ms !important;
+}
+
+.showcase-panel > :nth-child(3) {
+  animation-delay: 100ms !important;
+}
+
+.showcase-panel > :nth-child(n + 4) {
+  animation-delay: 150ms !important;
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateX(-28px);
+  }
+}
+
+.showcase-visual {
+  min-width: 0;
+}
+
+.showcase-deck {
+  --tilt-x: 0;
+  --tilt-y: 0;
+  display: grid;
+  max-width: 540px;
+  margin-inline: auto;
+  padding: 48px 32px 24px;
+  perspective: 1300px;
+}
+
+.showcase-card {
+  grid-area: 1 / 1;
+  min-width: 0;
+  transition: transform 800ms var(--ease-out-expo), opacity 500ms var(--ease-standard);
+}
+
+/* place 0 is in front; 1 and 2 fan out behind it */
+.showcase-card[data-place="0"] {
+  z-index: 3;
+  transform: rotateX(calc(var(--tilt-y) * -14deg)) rotateY(calc(var(--tilt-x) * 18deg)) rotate(-2deg);
+}
+
+.showcase-card[data-place="1"] {
+  z-index: 2;
+  cursor: pointer;
+  transform: translate3d(calc(9% + var(--tilt-x) * -24px), calc(-11% + var(--tilt-y) * -16px), -90px) rotate(6deg);
+}
+
+.showcase-card[data-place="2"] {
+  z-index: 1;
+  cursor: pointer;
+  transform: translate3d(calc(-10% + var(--tilt-x) * -36px), calc(-9% + var(--tilt-y) * -24px), -160px) rotate(-9deg);
+}
+
+.showcase-card[data-place="1"]:hover,
+.showcase-card[data-place="2"]:hover {
+  opacity: 0.85;
+}
+
+.showcase-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--feature-text-soft);
+}
+
+.showcase-nav button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--feature-border);
+  border-radius: 50%;
+  background: var(--feature-surface);
+  color: var(--feature-text);
+  transition: background var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.showcase-nav button:hover {
+  background: var(--color-accent);
+  color: var(--color-accent-contrast);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .showcase-card {
+    transition: none;
+  }
+
+  .showcase-deck {
+    --tilt-x: 0 !important;
+    --tilt-y: 0 !important;
+  }
+}
+
+@media (max-width: 900px) {
+  .showcase-stage {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6);
+  }
+
+  /* The windows are the fun part, so they come first on small screens */
+  .showcase-visual {
+    order: -1;
+  }
+}
+
+@media (max-width: 480px) {
+  .showcase-tabs {
+    margin-bottom: var(--space-5);
+  }
+
+  .showcase-tab {
+    padding: 10px 12px;
+  }
+
+  .showcase-tab svg {
+    display: none;
+  }
+
+  .showcase-deck {
+    padding: 40px 14px 16px;
+  }
+}

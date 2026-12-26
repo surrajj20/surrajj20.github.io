@@ -1,0 +1,172 @@
+/* Design tokens: single source of truth for color, type, space and motion.
+   Light theme: white page, near-black plum ink, light violet accents.
+   Dark theme: the same violets on a near-black plum background. */
+:root,
+[data-theme="light"] {
+  --color-bg: #ffffff;
+  --color-bg-secondary: #ffffff;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f6f2ff;
+  --color-border: #e8e1f7;
+  --color-border-strong: #cdbdf2;
+
+  --color-text: #1d1730;
+  --color-text-secondary: #5a5270;
+  --color-text-muted: #6a6280;
+
+  --color-ink: #1d1730;
+  --color-ink-contrast: #ffffff;
+
+  --color-accent: #b9a3fb;
+  --color-accent-contrast: #1d1730;
+  --color-accent-soft: #f0eaff;
+  --color-accent-ink: #6d4bd0;
+
+  --color-highlight: #d6c7ff;
+  --color-highlight-ink: #1d1730;
+  --color-success: #15803d;
+  --color-danger: #c62828;
+
+  --color-nav-bg: rgba(255, 255, 255, 0.88);
+  --aurora-1: rgba(185, 163, 251, 0.55);
+  --aurora-2: rgba(214, 199, 255, 0.75);
+  --aurora-3: rgba(240, 205, 250, 0.6);
+  --hero-dot: #b9a3fb;
+
+  --shadow-lg: 0 12px 24px -8px rgba(76, 40, 150, 0.18);
+  --shadow-xl: 0 28px 48px -16px rgba(76, 40, 150, 0.28);
+
+  /* Chart series (language donut) */
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --series-3: #00b894;
+  --series-4: #f2a600;
+  --series-5: #ee7fac;
+  --series-6: #008a17;
+
+  /* Feature surfaces: projects section and hero card */
+  --feature: #f4efff;
+  --feature-surface: #ffffff;
+  --feature-border: #ddd1f8;
+  --feature-text: #1d1730;
+  --feature-text-soft: #554c6e;
+  --feature-accent: #5f3dc4;
+  --feature-accent-soft: #e6dcff;
+  --feature-glow: rgba(185, 163, 251, 0.45);
+  --feature-glow-alt: rgba(214, 199, 255, 0.7);
+}
+
+[data-theme="dark"] {
+  --color-bg: #130d22;
+  --color-bg-secondary: #181029;
+  --color-surface: #1f1635;
+  --color-surface-muted: #281d43;
+  --color-border: #362859;
+  --color-border-strong: #55418a;
+
+  --color-text: #f3eeff;
+  --color-text-secondary: #bfb2dc;
+  --color-text-muted: #a99bc9;
+
+  --color-ink: #d9c8ff;
+  --color-ink-contrast: #130d22;
+
+  --color-accent: #a78bfa;
+  --color-accent-contrast: #130d22;
+  --color-accent-soft: rgba(167, 139, 250, 0.16);
+  --color-accent-ink: #c0a8ff;
+
+  --color-success: #4ade80;
+  --color-danger: #ff8a80;
+
+  --color-nav-bg: rgba(19, 13, 34, 0.85);
+  --aurora-1: rgba(139, 92, 246, 0.32);
+  --aurora-2: rgba(109, 75, 208, 0.34);
+  --aurora-3: rgba(217, 100, 200, 0.14);
+  --hero-dot: #6d55ad;
+
+  --shadow-lg: 0 12px 24px -8px rgba(0, 0, 0, 0.5);
+  --shadow-xl: 0 28px 48px -16px rgba(0, 0, 0, 0.6);
+
+  --series-1: #338ced;
+  --series-2: #e76624;
+  --series-3: #00a888;
+  --series-4: #d28e05;
+  --series-5: #e24d8b;
+  --series-6: #0aac23;
+
+  /* Feature surfaces: projects section and hero card */
+  --feature: #1b1033;
+  --feature-surface: #281a47;
+  --feature-border: #46327a;
+  --feature-text: #f5f0ff;
+  --feature-text-soft: #c8bae6;
+  --feature-accent: #b79bff;
+  --feature-accent-soft: rgba(183, 155, 255, 0.16);
+  --feature-glow: rgba(139, 92, 246, 0.5);
+  --feature-glow-alt: rgba(236, 132, 220, 0.35);
+}
+
+:root {
+  /* Type: Nunito everywhere, extra bold for headings */
+  --font-display: var(--font-nunito), system-ui, -apple-system, sans-serif;
+  --font-body: var(--font-nunito), system-ui, -apple-system, sans-serif;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: clamp(1.5rem, 1.35rem + 0.6vw, 1.875rem);
+  --text-3xl: clamp(2.125rem, 1.6rem + 2vw, 3rem);
+  --text-hero: clamp(2.75rem, 1.9rem + 3.6vw, 4.5rem);
+
+  --leading-tight: 1.05;
+  --leading-snug: 1.375;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.625;
+
+  /* Space (4px base) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --space-10: 8rem;
+
+  /* Radius */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 999px;
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --duration-slow: 600ms;
+
+  /* Layout */
+  --container-width: 1280px;
+  --nav-height: 72px;
+
+  /* Z-index scale */
+  --z-nav: 100;
+  --z-palette: 200;
+  --z-toast: 300;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0.01ms;
+    --duration-base: 0.01ms;
+    --duration-slow: 0.01ms;
+  }
+}

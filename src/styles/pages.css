@@ -1,0 +1,70 @@
+/* Sub-pages: /projects, /android, /competitive-programming, /blog/* */
+.page-section {
+  min-height: 70vh;
+  padding-top: calc(var(--nav-height) + var(--space-7));
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: var(--space-6);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.back-link:hover {
+  color: var(--color-text);
+}
+
+.section-subtitle .chip-list {
+  margin-top: var(--space-4);
+}
+
+.link-group + .link-group {
+  margin-top: var(--space-8);
+}
+
+.link-group h2 {
+  font-size: var(--text-2xl);
+  font-weight: 800;
+}
+
+.link-group .service-grid {
+  margin-top: var(--space-5);
+}
+
+.post {
+  max-width: 768px;
+}
+
+.post-image {
+  width: 100%;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+}
+
+.post-body {
+  display: grid;
+  gap: var(--space-5);
+  margin-top: var(--space-7);
+  font-size: var(--text-lg);
+  line-height: var(--leading-relaxed);
+  color: var(--color-text-secondary);
+}
+
+.post-body h2 {
+  margin-top: var(--space-4);
+  font-size: var(--text-2xl);
+  color: var(--color-text);
+}
+
+.post-body strong {
+  color: var(--color-text);
+}
+
+.post-body blockquote {
+  padding-left: var(--space-5);
+  border-left: 4px solid var(--color-highlight);
+  font-weight: 500;
+  color: var(--color-text);
+}

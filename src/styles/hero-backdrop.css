@@ -1,0 +1,85 @@
+/* Drifting violet clouds and a dot grid with a passing shimmer.
+   Only transform and mask-position are animated. */
+.hero-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  /* Fade out before the next section so nothing is cut off sharply */
+  -webkit-mask-image: linear-gradient(#000 60%, transparent 96%);
+  mask-image: linear-gradient(#000 60%, transparent 96%);
+}
+
+.hero-aurora {
+  position: absolute;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--cloud), transparent);
+  animation: aurora-drift var(--time) ease-in-out infinite alternate;
+}
+
+.hero-aurora-1 {
+  --size: max(56vw, 460px);
+  --cloud: var(--aurora-1);
+  --time: 16s;
+  --move: -22vw, 10vh;
+  top: -22%;
+  right: -10%;
+}
+
+.hero-aurora-2 {
+  --size: max(46vw, 400px);
+  --cloud: var(--aurora-2);
+  --time: 20s;
+  --move: 24vw, -14vh;
+  bottom: -14%;
+  left: -16%;
+}
+
+.hero-aurora-3 {
+  --size: max(34vw, 320px);
+  --cloud: var(--aurora-3);
+  --time: 13s;
+  --move: 16vw, 16vh;
+  top: 2%;
+  left: 32%;
+}
+
+@keyframes aurora-drift {
+  to {
+    transform: translate(var(--move)) scale(1.2);
+  }
+}
+
+.hero-dots {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, var(--hero-dot) 1.2px, transparent 1.6px) 0 0 / 28px 28px;
+  opacity: 0.35;
+}
+
+.hero-dots-shimmer {
+  opacity: 1;
+  -webkit-mask: linear-gradient(110deg, transparent 42%, #000 50%, transparent 58%) 100% 0 / 300% 100% no-repeat;
+  mask: linear-gradient(110deg, transparent 42%, #000 50%, transparent 58%) 100% 0 / 300% 100% no-repeat;
+  animation: dots-shimmer 9s linear infinite;
+}
+
+@keyframes dots-shimmer {
+  to {
+    -webkit-mask-position: 0 0;
+    mask-position: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-aurora {
+    animation: none;
+  }
+
+  .hero-dots-shimmer {
+    display: none;
+  }
+}

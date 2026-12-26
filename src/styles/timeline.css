@@ -1,0 +1,83 @@
+/* Education — an editorial list: meta column on the left, role on the right, hairline dividers */
+.timeline {
+  border-top: 1px solid var(--color-border);
+}
+
+.timeline-entry {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: var(--space-6);
+  padding-block: var(--space-7);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.timeline-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  align-self: start;
+}
+
+.timeline-duration {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}
+
+.timeline-location {
+  display: block;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.timeline-body {
+  max-width: 720px;
+}
+
+.timeline-title {
+  margin-top: var(--space-2);
+  font-size: var(--text-2xl);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.timeline-title a {
+  transition: color var(--duration-fast) var(--ease-standard);
+}
+
+.timeline-title a:hover {
+  color: var(--color-accent-ink);
+}
+
+.timeline-details {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+  color: var(--color-text-secondary);
+  line-height: var(--leading-relaxed);
+}
+
+.timeline-details li {
+  position: relative;
+  padding-left: var(--space-5);
+}
+
+.timeline-details li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.7em;
+  width: 8px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--color-accent);
+}
+
+@media (max-width: 800px) {
+  .timeline-entry {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+    padding-block: var(--space-6);
+  }
+}
