@@ -150,7 +150,14 @@
   overflow: hidden;
 }
 
+/* The top of the card has the same colours in both themes */
 .hero-card-top {
+  --feature: #161518;
+  --feature-glow: rgba(150, 125, 225, 0.5);
+  --feature-glow-alt: rgba(190, 120, 175, 0.38);
+  --feature-surface: rgba(255, 255, 255, 0.12);
+  --feature-border: transparent;
+  --feature-text: #ececee;
   position: relative;
   display: flex;
   flex-direction: column;

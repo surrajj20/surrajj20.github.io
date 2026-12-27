@@ -16,7 +16,10 @@ const primaryLinks = navLinks.filter((link) => PRIMARY_IDS.includes(link.id));
 function switchTheme() {
   const root = document.documentElement;
   const next = root.dataset.theme === "dark" ? "light" : "dark";
+  root.dataset.switching = "";
   root.dataset.theme = next;
+  void getComputedStyle(document.body).color; // apply the new colours before transitions return
+  delete root.dataset.switching;
   try {
     localStorage.setItem("portfolio-theme", next);
   } catch {
@@ -24,16 +27,11 @@ function switchTheme() {
   }
 }
 
-/** Where supported, the new theme spreads out as a circle from the button (see nav.css). */
-function toggleTheme(event) {
+/** Where supported, the page fades to the new theme (see nav.css). */
+function toggleTheme() {
   const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (calm || !document.startViewTransition) return switchTheme();
-
-  const { left, top, width, height } = event.currentTarget.getBoundingClientRect();
-  const { style } = document.documentElement;
-  style.setProperty("--wipe-x", `${left + width / 2}px`);
-  style.setProperty("--wipe-y", `${top + height / 2}px`);
-  document.startViewTransition(switchTheme);
+  if (calm || !document.startViewTransition) switchTheme();
+  else document.startViewTransition(switchTheme);
 }
 
 /** Slides the highlight behind a desktop link, or fades it out when there is none. */

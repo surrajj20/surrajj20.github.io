@@ -108,22 +108,18 @@
   transform: rotate(-8deg) scale(1.1);
 }
 
-/* Theme switch: the new theme spreads as a circle from the button */
-::view-transition-old(root) {
-  animation: none;
-}
-
+/* Theme switch: one quick fade of the whole page */
+::view-transition-old(root),
 ::view-transition-new(root) {
-  animation: theme-wipe 700ms var(--ease-standard);
+  animation-duration: 180ms;
+  animation-timing-function: linear;
 }
 
-@keyframes theme-wipe {
-  from {
-    clip-path: circle(0 at var(--wipe-x, 100%) var(--wipe-y, 0));
-  }
-  to {
-    clip-path: circle(150vmax at var(--wipe-x, 100%) var(--wipe-y, 0));
-  }
+/* Everything changes at once, instead of each element fading at its own speed */
+[data-switching] *,
+[data-switching] *::before,
+[data-switching] *::after {
+  transition: none !important;
 }
 
 .nav-actions {

@@ -123,6 +123,10 @@
   box-shadow: 0 30px 60px -28px rgba(45, 25, 95, 0.55);
 }
 
+[data-theme="dark"] .project-window {
+  box-shadow: var(--shadow-xl);
+}
+
 .project-window-bar {
   display: flex;
   align-items: center;
