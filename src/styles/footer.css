@@ -4,6 +4,10 @@
   background: linear-gradient(transparent, var(--color-accent-soft));
 }
 
+[data-theme="dark"] #footer {
+  background: none;
+}
+
 .footer-inner {
   display: flex;
   flex-wrap: wrap;
@@ -80,7 +84,7 @@
   display: flex;
   justify-content: center;
   margin-top: var(--space-7);
-  font-size: clamp(3.5rem, 17vw, 15rem);
+  font-size: clamp(3rem, 12vw, 10rem);
   font-weight: 800;
   letter-spacing: -0.04em;
   line-height: 1;
@@ -90,7 +94,7 @@
 }
 
 [data-theme="dark"] .footer-wordmark {
-  color: #44327a;
+  color: #38383d;
 }
 
 .footer-wordmark span {

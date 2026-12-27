@@ -44,8 +44,6 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
-  transition: background var(--duration-base) var(--ease-out-expo),
-    color var(--duration-base) var(--ease-out-expo);
 }
 
 h1,
